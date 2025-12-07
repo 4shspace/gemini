@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>2025 Google AI Training Manual</title>
+  
+  <!-- 1. Tailwind CSS (디자인) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- 2. React & Babel (실행 환경) -->
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  
+  <!-- 3. Import Maps (라이브러리 연결) -->
+  <script type="importmap">
+    {
+      "imports": {
+        "react": "https://esm.sh/react@18.2.0",
+        "react-dom/client": "https://esm.sh/react-dom@18.2.0/client",
+        "lucide-react": "https://esm.sh/lucide-react@0.263.1"
+      }
+    }
+  </script>
+
+  <style>
+    /* 폰트 및 애니메이션 설정 */
+    @import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css');
+    body { font-family: 'Pretendard', sans-serif; }
+    
+    @keyframes fade-in {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-in {
+      animation: fade-in 0.5s ease-out forwards;
+    }
+    html { scroll-behavior: smooth; }
+  </style>
+</head>
+<body class="bg-[#F8F9FA]">
+  <div id="root"></div>
+
+  <!-- 4. React 코드 실행 -->
+  <script type="text/babel" data-type="module">
+    import React, { useState, useEffect } from 'react';
+    import { createRoot } from 'react-dom/client';
+    import { 
+      BookOpen, Video, Mic, Presentation, Palette, Code, 
+      LayoutTemplate, Sparkles, Bot, UserCheck, ArrowRight, 
+      CheckCircle2, Menu, X, Play, Copy, Star, ChevronDown,
+      MessageSquare, Zap, GraduationCap, PenTool, FileText, MonitorPlay
+    } from 'lucide-react';
+
+    const TrainingManualFinal = () => {
+      const [activeSection, setActiveSection] = useState('intro');
+      const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+      const [activeTab, setActiveTab] = useState('admin');
+
+      // Scroll spy
+      useEffect(() => {
+        const handleScroll = () => {
+          const sections = ['intro', 'step1', 'step2', 'step3', 'epilogue'];
+          const scrollPosition = window.scrollY + 150;
+
+          for (const section of sections) {
+            const element = document.getElementById(section);
+            if (element && element.offsetTop <= scrollPosition && (element.offsetTop + element.offsetHeight) > scrollPosition) {
+              setActiveSection(section);
+            }
+          }
+        };
+        window.addEventListener('scroll', handleScroll);
+        return () => window.removeEventListener('scroll', handleScroll);
+      }, []);
+
+      const scrollToSection = (id) => {
+        const element = document.getElementById(id);
+        if (element) {
+          element.scrollIntoView({ behavior: 'smooth' });
+          setActiveSection(id);
+          setIsMobileMenuOpen(false);
+        }
+      };
+
+      const CopyBox = ({ text }) => (
+        <div className="bg-gray-900 rounded-lg p-4 my-3 group relative">
+          <div className="font-mono text-sm text-green-400 leading-relaxed whitespace-pre-wrap">
+            {text}
+          </div>
+          <button className="absolute top-3 right-3 p-2 bg-gray-800 rounded-md text-gray-400 opacity-0 group-hover:opacity-100 transition-opacity hover:text-white hover:bg-gray-700" title="Copy Prompt">
+            <Copy size={14} />
+          </button>
+        </div>
+      );
+
+      const SectionBadge = ({ number, color }) => (
+        <div className={`inline-flex items-center px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider mb-4 ${color}`}>
+          Module {number}
+        </div>
+      );
+
+      return (
+        <div className="min-h-screen bg-[#F8F9FA] font-sans text-slate-800 selection:bg-blue-100 selection:text-blue-900">
+          
+          {/* Mobile Navigation */}
+          <div className="lg:hidden fixed top-0 w-full bg-white/90 backdrop-blur-md z-50 border-b border-gray-200 px-4 py-3 flex justify-between items-center">
+            <span className="font-bold text-lg text-slate-800 flex items-center gap-2">
+              <GraduationCap className="text-blue-600" size={20}/>
+              2025 Google AI
+            </span>
+            <button onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)} className="p-2 text-slate-600">
+              {isMobileMenuOpen ? <X /> : <Menu />}
+            </button>
+          </div>
+
+          {isMobileMenuOpen && (
+            <div className="lg:hidden fixed inset-0 z-40 bg-white pt-20 px-6 space-y-4 animate-fade-in">
+              {['intro', 'step1', 'step2', 'step3', 'epilogue'].map((id) => (
+                <button 
+                  key={id}
+                  onClick={() => scrollToSection(id)}
+                  className="block w-full text-left py-3 text-lg font-medium border-b border-gray-100"
+                >
+                  {id.toUpperCase()}
+                </button>
+              ))}
+            </div>
+          )}
+
+          <div className="max-w-7xl mx-auto flex pt-4 lg:pt-0">
+            
+            {/* Desktop Sidebar */}
+            <aside className="hidden lg:block w-80 fixed h-screen top-0 overflow-y-auto bg-white border-r border-gray-200 z-10">
+              <div className="p-8 pb-4">
+                <div className="flex items-center gap-2 mb-1">
+                  <div className="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center text-white">
+                    <GraduationCap size={20} />
+                  </div>
+                  <span className="font-bold text-xl tracking-tight text-slate-900">Teacher's AI</span>
+                </div>
+                <p className="text-xs text-slate-500 font-medium pl-10">2025 Creative Convergence Training</p>
+              </div>
+              
+              <nav className="px-4 space-y-1">
+                {[
+                  { id: 'intro', label: 'Intro: 3대 무기', icon: Sparkles },
+                  { id: 'step1', label: '1. NotebookLM (정리)', icon: BookOpen },
+                  { id: 'step2', label: '2. Gemini Canvas (창조)', icon: Palette },
+                  { id: 'step3', label: '3. Gemini Gems (위임)', icon: Bot },
+                  { id: 'epilogue', label: 'Epilogue', icon: UserCheck },
+                ].map((item) => (
+                  <button
+                    key={item.id}
+                    onClick={() => scrollToSection(item.id)}
+                    className={`flex items-center space-x-3 w-full px-4 py-3.5 rounded-xl transition-all duration-200 text-sm font-medium ${
+                      activeSection === item.id 
+                        ? 'bg-blue-50 text-blue-700 shadow-sm ring-1 ring-blue-100' 
+                        : 'text-slate-500 hover:bg-slate-50 hover:text-slate-900'
+                    }`}
+                  >
+                    <item.icon className={`w-4 h-4 ${activeSection === item.id ? 'text-blue-600' : 'text-slate-400'}`} />
+                    <span>{item.label}</span>
+                    {activeSection === item.id && <span className="ml-auto w-1.5 h-1.5 rounded-full bg-blue-600 animate-pulse"></span>}
+                  </button>
+                ))}
+              </nav>
+
+              <div className="absolute bottom-0 w-full p-6 bg-gradient-to-t from-white via-white to-transparent">
+                <div className="bg-slate-900 rounded-xl p-4 text-white">
+                  <p className="text-xs font-medium text-slate-400 mb-1">Training Session</p>
+                  <p className="text-sm font-bold">3시간 실무 연수 과정</p>
+                </div>
+              </div>
+            </aside>
+
+            {/* Main Content */}
+            <main className="flex-1 lg:ml-80 w-full">
+              
+              {/* Hero / Intro (1번 영역) */}
+              <section id="intro" className="min-h-[80vh] flex flex-col justify-center px-6 lg:px-16 py-20 bg-white border-b border-gray-100">
+                <div className="max-w-4xl">
+                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 border border-blue-100 text-blue-700 text-xs font-bold uppercase tracking-wider mb-8">
+                    <span className="relative flex h-2 w-2">
+                      <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-400 opacity-75"></span>
+                      <span className="relative inline-flex rounded-full h-2 w-2 bg-blue-500"></span>
+                    </span>
+                    2025 Google for Education
+                  </div>
+                  
+                  <h1 className="text-5xl lg:text-7xl font-bold text-slate-900 tracking-tight leading-[1.1] mb-8">
+                    교사의 3대 무기:<br/>
+                    <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600">
+                      정리, 창조, 위임
+                    </span>
+                  </h1>
+                  
+                  <p className="text-xl text-slate-500 leading-relaxed max-w-2xl mb-8">
+                    단순한 도구 사용법을 넘어, 선생님의 시간을 돌려드리는 실전 전략입니다.
+                    <br className="hidden md:block"/>
+                    <strong>NotebookLM</strong>으로 지식을 장악하고, 
+                    <strong> Canvas</strong>로 상상을 구현하며, 
+                    <strong> Gems</strong>에게 업무를 맡기세요.
+                  </p>
+
+                  <div className="mb-12 inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-slate-50 border border-slate-100 text-slate-500 text-sm font-medium">
+                    <PenTool size={14} className="text-blue-500" />
+                    This page is made by SeungHyeon (Google Certified Trainer & Coach)
+                  </div>
+
+                  <div className="grid md:grid-cols-3 gap-6">
+                    {[
+                      { title: '정리 (Organize)', tool: 'NotebookLM', desc: 'RAG 기반 멀티미디어 교재 생성', icon: BookOpen, color: 'bg-green-50 text-green-700 border-green-100' },
+                      { title: '창조 (Create)', tool: 'Gemini Canvas', desc: '시각 자료 및 웹 앱 즉시 제작', icon: Palette, color: 'bg-orange-50 text-orange-700 border-orange-100' },
+                      { title: '위임 (Delegate)', tool: 'Gemini Gems', desc: '맞춤형 AI 에이전트 구축', icon: Bot, color: 'bg-purple-50 text-purple-700 border-purple-100' }
+                    ].map((card) => (
+                      <div key={card.tool} className={`p-6 rounded-2xl border ${card.color} transition-all hover:-translate-y-1`}>
+                        <card.icon className="w-8 h-8 mb-4 opacity-80" />
+                        <h3 className="font-bold text-lg mb-1">{card.tool}</h3>
+                        <p className="text-sm opacity-80 font-medium mb-2">{card.title}</p>
+                        <p className="text-xs opacity-60 leading-relaxed">{card.desc}</p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </section>
+
+              {/* Step 1: NotebookLM */}
+              <section id="step1" className="px-6 lg:px-16 py-24 bg-[#F8F9FA]">
+                <SectionBadge number="01" color="bg-green-100 text-green-800" />
+                <h2 className="text-4xl font-bold text-slate-900 mb-4">NotebookLM</h2>
+                
+                <p className="text-sm text-green-700 font-medium mb-2 flex items-center gap-2">
+                  <span className="w-1 h-4 bg-green-500 rounded-full"></span>
+                  This page is made by SeungHyeon (Google Certified Trainer & Coach)
+                </p>
+
+                <p className="text-xl text-slate-500 mb-12">신뢰할 수 있는 나만의 멀티미디어 교재 공장</p>
+
+                <div className="space-y-8">
+                  <div className="bg-white rounded-3xl p-8 lg:p-12 border border-gray-200 shadow-sm">
+                    <div className="flex flex-col lg:flex-row gap-12">
+                      <div className="flex-1">
+                        <h3 className="text-2xl font-bold text-slate-900 mb-6">Ⅰ-1. AI 시대의 자료 관리: RAG 기술</h3>
+                        <div className="prose prose-slate text-slate-600">
+                          <p className="mb-4">
+                            생성형 AI의 가장 큰 문제인 <strong>'환각(Hallucination)'</strong>을 해결하기 위해 <strong>RAG(검색 증강 생성)</strong> 기술이 도입되었습니다.
+                          </p>
+                          <ul className="space-y-4 list-none pl-0">
+                            <li className="flex items-start gap-3">
+                              <CheckCircle2 className="w-5 h-5 text-green-500 mt-1 flex-shrink-0" />
+                              <div>
+                                <strong className="text-slate-900">Grounding (그라운딩):</strong>
+                                <p className="text-sm mt-1">인터넷의 불특정 데이터가 아닌, 선생님이 업로드한 PDF, HWP, 구글 문서 내에서만 답을 찾습니다.</p>
+                              </div>
+                            </li>
+                            <li className="flex items-start gap-3">
+                              <CheckCircle2 className="w-5 h-5 text-green-500 mt-1 flex-shrink-0" />
+                              <div>
+                                <strong className="text-slate-900">Citation (출처 표기):</strong>
+                                <p className="text-sm mt-1">모든 답변에 각주가 달립니다. 클릭하면 원문 위치로 이동하여 즉시 팩트 체크가 가능합니다.</p>
+                              </div>
+                            </li>
+                          </ul>
+                        </div>
+                      </div>
+                      <div className="lg:w-1/3 bg-slate-50 rounded-2xl p-6 border border-slate-100">
+                        <h4 className="font-bold text-sm text-slate-400 uppercase mb-4">Supported Sources</h4>
+                        <div className="grid grid-cols-2 gap-3">
+                          {['PDF 교과서', '구글 문서', '웹사이트 URL', '유튜브 링크', '오디오 파일', '클립보드 텍스트'].map(item => (
+                            <div key={item} className="bg-white px-3 py-2 rounded-lg text-sm font-medium text-slate-600 shadow-sm border border-gray-100 text-center">
+                              {item}
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="grid lg:grid-cols-2 gap-8">
+                    <div className="bg-white rounded-3xl p-8 border border-gray-200 shadow-sm relative overflow-hidden">
+                      <div className="absolute top-0 right-0 p-6 opacity-5">
+                        <Mic size={150} />
+                      </div>
+                      <h3 className="text-xl font-bold text-slate-900 mb-6 flex items-center gap-2">
+                        <span className="bg-green-100 text-green-700 p-2 rounded-lg"><Mic size={20}/></span>
+                        Ⅰ-2. 한국어 오디오 & 비디오 오버뷰
+                      </h3>
+                      <div className="space-y-6 relative z-10">
+                        <div>
+                          <h4 className="font-bold text-slate-800 mb-2">Audio Overview (AI Podcast)</h4>
+                          <p className="text-slate-600 text-sm leading-relaxed">
+                            두 명의 AI 호스트가 <strong>유창한 한국어</strong>로 자료 내용을 토론합니다. 
+                            단순 낭독(TTS)이 아닌, 맞장구와 감탄사가 섞인 자연스러운 대화로 내용을 쉽게 풀어줍니다.
+                            <br/>
+                            <span className="text-green-600 text-xs font-bold mt-2 block">👉 활용: 아침 자습 라디오, 느린 학습자용 듣기 자료</span>
+                          </p>
+                        </div>
+                        <div className="h-px bg-gray-100"></div>
+                        <div>
+                          <h4 className="font-bold text-slate-800 mb-2">Video Overview (AI Briefing)</h4>
+                          <p className="text-slate-600 text-sm leading-relaxed">
+                            오디오에 시각적 요소를 더했습니다. AI 아바타가 등장하거나 핵심 키워드 자막과 함께 자료를 브리핑합니다.
+                            <br/>
+                            <span className="text-green-600 text-xs font-bold mt-2 block">👉 활용: 거꾸로 수업(Flipped Learning) 사전 학습 영상</span>
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="bg-white rounded-3xl p-8 border border-gray-200 shadow-sm">
+                      <h3 className="text-xl font-bold text-slate-900 mb-6 flex items-center gap-2">
+                        <span className="bg-green-100 text-green-700 p-2 rounded-lg"><LayoutTemplate size={20}/></span>
+                        Ⅰ-3. 시각화 도구 (Infographic & Slide)
+                      </h3>
+                      <div className="space-y-4">
+                        <div className="p-4 rounded-xl bg-slate-50 border border-slate-100">
+                          <div className="flex justify-between items-center mb-2">
+                            <strong className="text-slate-800">인포그래픽 생성</strong>
+                            <span className="text-xs bg-white border border-slate-200 px-2 py-1 rounded">Image Gen</span>
+                          </div>
+                          <p className="text-sm text-slate-600">
+                            "광합성 과정을 순서도로 그려줘" <br/>
+                            복잡한 줄글 데이터를 구조화된 도식, 타임라인, 마인드맵 이미지로 변환합니다.
+                          </p>
+                        </div>
+                        <div className="p-4 rounded-xl bg-slate-50 border border-slate-100">
+                          <div className="flex justify-between items-center mb-2">
+                            <strong className="text-slate-800">슬라이드 덱 자동화</strong>
+                            <span className="text-xs bg-white border border-slate-200 px-2 py-1 rounded">Export to Slides</span>
+                          </div>
+                          <p className="text-sm text-slate-600">
+                            자료의 논리적 흐름(서론-본론-결론)을 파악하여 PPT 초안을 생성합니다. 
+                            <strong>발표자 노트(Script)</strong>까지 자동 생성되어 수업 준비 시간을 획기적으로 단축합니다.
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </section>
+
+              {/* Step 2: Gemini Canvas */}
+              <section id="step2" className="px-6 lg:px-16 py-24 bg-white border-t border-gray-100">
+                <SectionBadge number="02" color="bg-orange-100 text-orange-800" />
+                <h2 className="text-4xl font-bold text-slate-900 mb-2">Gemini Canvas</h2>
+                <p className="text-xl text-slate-500 mb-12">활동지 제작부터 프레젠테이션까지, 시각적 수업 설계</p>
+
+                <div className="mb-12">
+                  <div className="bg-slate-900 rounded-2xl p-8 text-center relative overflow-hidden">
+                    <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/graphy.png')] opacity-10"></div>
+                    <h3 className="text-2xl font-bold text-white mb-4 relative z-10">Ⅱ-1. 인터페이스 혁명: Split View</h3>
+                    <p className="text-slate-300 max-w-2xl mx-auto mb-8 relative z-10">
+                      기존 챗봇과 달리, 좌측 대화창과 우측 작업창(Canvas)이 분리되어 있습니다. <br/>
+                      AI가 초안을 잡고, 선생님이 캔버스에서 직접 수정하는 <strong>진정한 협업</strong>이 가능합니다.
+                    </p>
+                    <div className="inline-flex bg-slate-800 rounded-xl border border-slate-700 p-2 shadow-2xl">
+                      <div className="w-32 h-24 bg-slate-700 rounded-l-lg flex items-center justify-center border-r border-slate-600">
+                        <MessageSquare className="text-slate-400" />
+                      </div>
+                      <div className="w-48 h-24 bg-white rounded-r-lg flex flex-col items-center justify-center relative">
+                        <div className="absolute top-2 right-2 w-2 h-2 bg-green-500 rounded-full"></div>
+                        <span className="text-slate-800 font-bold text-sm">Live Preview</span>
+                        <span className="text-slate-400 text-xs">Editable Content</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="grid lg:grid-cols-2 gap-12">
+                  <div>
+                    <h3 className="text-2xl font-bold text-slate-900 mb-6 flex items-center gap-2">
+                      <FileText className="text-orange-500"/> Ⅱ-2. 맞춤형 활동지 및 학습지 제작
+                    </h3>
+                    <p className="text-slate-600 mb-4">
+                      텍스트 자료만 던져주면, 학생 수준에 딱 맞는 <strong>고품질 활동지</strong>가 완성됩니다. 빈칸 채우기, OX 퀴즈, 도표 정리가 자동으로 배치됩니다.
+                    </p>
+                    
+                    <div className="space-y-4">
+                      <details className="group bg-white border border-gray-200 rounded-xl overflow-hidden open:ring-2 open:ring-orange-100 transition-all">
+                        <summary className="flex items-center justify-between p-4 cursor-pointer bg-gray-50 group-hover:bg-gray-100">
+                          <span className="font-bold text-slate-700 flex items-center gap-2"><Zap size={16} className="text-yellow-500"/> 초등 4학년 사회 활동지</span>
+                          <ChevronDown size={16} className="text-gray-400 group-open:rotate-180 transition-transform"/>
+                        </summary>
+                        <div className="p-4 pt-0">
+                          <CopyBox text="이 텍스트 내용을 바탕으로 초등학교 4학년 수준의 사회과 활동지를 만들어줘. 중요한 용어(촌락, 도시)는 굵게 표시하고, 아이콘을 사용하여 시각적으로 꾸며줘. 하단에는 배운 내용을 정리할 수 있는 '빈칸 채우기' 문제 5개를 만들어줘." />
+                        </div>
+                      </details>
+
+                      <details className="group bg-white border border-gray-200 rounded-xl overflow-hidden open:ring-2 open:ring-orange-100 transition-all">
+                        <summary className="flex items-center justify-between p-4 cursor-pointer bg-gray-50 group-hover:bg-gray-100">
+                          <span className="font-bold text-slate-700 flex items-center gap-2"><Zap size={16} className="text-yellow-500"/> 중등 영어 단어 퀴즈</span>
+                          <ChevronDown size={16} className="text-gray-400 group-open:rotate-180 transition-transform"/>
+                        </summary>
+                        <div className="p-4 pt-0">
+                          <CopyBox text="이 지문에 나오는 핵심 단어 10개를 뽑아서 단어 학습지를 만들어줘. 왼쪽에는 영어 단어, 오른쪽에는 한글 뜻을 적는 칸을 표로 만들어줘. 그리고 맨 아래에는 문맥에 맞는 단어 고르기 객관식 문제를 3개 추가해 줘." />
+                        </div>
+                      </details>
+                    </div>
+                  </div>
+
+                  <div>
+                    <h3 className="text-2xl font-bold text-slate-900 mb-6 flex items-center gap-2">
+                      <MonitorPlay className="text-orange-500"/> Ⅱ-3. 수업용 프레젠테이션 및 시각 자료
+                    </h3>
+                    <p className="text-slate-600 mb-4">
+                      복잡한 줄글 대신, 수업 시간에 화면에 띄워놓고 바로 쓸 수 있는 <strong>시각적 발표 자료</strong>를 생성합니다. 디자인 고민 없이 내용에 집중하세요.
+                    </p>
+                    
+                    <div className="space-y-4">
+                      <details className="group bg-white border border-gray-200 rounded-xl overflow-hidden open:ring-2 open:ring-orange-100 transition-all">
+                        <summary className="flex items-center justify-between p-4 cursor-pointer bg-gray-50 group-hover:bg-gray-100">
+                          <span className="font-bold text-slate-700 flex items-center gap-2"><Zap size={16} className="text-yellow-500"/> 역사 수업 흐름도 (Timeline)</span>
+                          <ChevronDown size={16} className="text-gray-400 group-open:rotate-180 transition-transform"/>
+                        </summary>
+                        <div className="p-4 pt-0">
+                          <CopyBox text="임진왜란의 전개 과정을 수업 시간에 보여줄 거야. 1592년 발발부터 1598년 종전까지 주요 사건을 타임라인 형태로 시각화해서 정리해 줘. 각 사건마다 연도와 핵심 키워드를 강조해서 한눈에 들어오게 해 줘." />
+                        </div>
+                      </details>
+
+                      <details className="group bg-white border border-gray-200 rounded-xl overflow-hidden open:ring-2 open:ring-orange-100 transition-all">
+                        <summary className="flex items-center justify-between p-4 cursor-pointer bg-gray-50 group-hover:bg-gray-100">
+                          <span className="font-bold text-slate-700 flex items-center gap-2"><Zap size={16} className="text-yellow-500"/> 과학 실험 순서도</span>
+                          <ChevronDown size={16} className="text-gray-400 group-open:rotate-180 transition-transform"/>
+                        </summary>
+                        <div className="p-4 pt-0">
+                          <CopyBox text="'물 탑 쌓기' 실험 과정을 학생들이 보고 따라 할 수 있도록 순서대로 정리해 줘. 각 단계(Step 1, Step 2...)를 명확히 나누고, 주의할 점은 빨간색 글씨로 강조해서 보여줘. 전체적으로 깔끔한 카드 뉴스 스타일로 만들어줘." />
+                        </div>
+                      </details>
+                    </div>
+                  </div>
+                </div>
+              </section>
+
+              {/* Step 3: Gemini Gems */}
+              <section id="step3" className="px-6 lg:px-16 py-24 bg-[#F8F9FA]">
+                <SectionBadge number="03" color="bg-purple-100 text-purple-800" />
+                <h2 className="text-4xl font-bold text-slate-900 mb-2">Gemini Gems</h2>
+                <p className="text-xl text-slate-500 mb-12">반복 업무를 삭제하는 나만의 AI 참모진</p>
+
+                <div className="bg-white rounded-3xl border border-gray-200 shadow-sm overflow-hidden">
+                  <div className="p-8 border-b border-gray-100 bg-white">
+                    <div className="flex flex-col md:flex-row gap-8 items-start">
+                      <div className="flex-1">
+                        <h3 className="text-2xl font-bold text-slate-900 mb-4">Ⅲ-1. Gems란 무엇인가?</h3>
+                        <p className="text-slate-600 leading-relaxed">
+                          일반 챗봇은 대화가 끝나면 기억을 잃지만, Gems는 선생님이 설정한 <strong>페르소나(Persona)와 지침(Instructions)</strong>을 영구적으로 기억합니다. 
+                          매번 "나는 교사인데..."라고 설명할 필요가 없는 <strong>전담 비서</strong>입니다.
+                        </p>
+                      </div>
+                      <div className="flex-1 bg-purple-50 rounded-xl p-6 border border-purple-100">
+                        <h4 className="font-bold text-purple-900 mb-2">프롬프트 엔지니어링 3요소</h4>
+                        <ul className="space-y-2 text-sm text-purple-800">
+                          <li className="flex gap-2"><span className="font-bold bg-white px-2 rounded">Role</span> "너는 10년 차 베테랑 행정 실무사야."</li>
+                          <li className="flex gap-2"><span className="font-bold bg-white px-2 rounded">Task</span> "내 입력을 교육청 공문 양식으로 바꿔."</li>
+                          <li className="flex gap-2"><span className="font-bold bg-white px-2 rounded">Tone</span> "정중하고 건조한 공문서체로 써."</li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="p-8 bg-gray-50">
+                    <h3 className="text-xl font-bold text-slate-900 mb-6">Ⅲ-2. 현장 맞춤형 시나리오 (탭을 눌러보세요)</h3>
+                    
+                    <div className="flex space-x-2 mb-6 overflow-x-auto pb-2">
+                      {[
+                        { id: 'admin', label: '🏢 행정 업무 전문가' },
+                        { id: 'class', label: '🎓 수업/평가 설계자' },
+                        { id: 'counsel', label: '❤️ 금쪽이 상담 시뮬레이터' },
+                      ].map(tab => (
+                        <button
+                          key={tab.id}
+                          onClick={() => setActiveTab(tab.id)}
+                          className={`px-5 py-2.5 rounded-full font-bold text-sm transition-all whitespace-nowrap ${
+                            activeTab === tab.id 
+                            ? 'bg-purple-600 text-white shadow-md scale-105' 
+                            : 'bg-white text-slate-500 border border-gray-200 hover:bg-gray-100'
+                          }`}
+                        >
+                          {tab.label}
+                        </button>
+                      ))}
+                    </div>
+
+                    <div className="bg-white rounded-2xl p-6 border border-gray-200 shadow-sm min-h-[200px]">
+                      {activeTab === 'admin' && (
+                        <div className="animate-fade-in">
+                          <div className="flex items-center gap-2 mb-4 text-purple-700">
+                            <CheckCircle2 size={20} />
+                            <strong className="text-lg">공문 및 가정통신문 자동화</strong>
+                          </div>
+                          <p className="text-slate-600 mb-4 text-sm">행사 개요만 대충 입력하면, 교육청 표준 양식에 맞춘 완벽한 기안문을 생성합니다.</p>
+                          <h5 className="text-xs font-bold text-slate-400 uppercase mb-2">System Instructions (복사해서 설정에 넣으세요)</h5>
+                          <CopyBox text="너는 학교 행정 업무 전문가야. 내가 행사의 개요(일시, 장소, 목적)만 입력하면, 이를 교육청 공문서 표준 양식(목적, 방침, 세부계획, 기대효과)에 맞춰서 '기안문' 형태로 작성해 줘. 어조는 매우 정중하고 격식 있어야 하며, '붙임' 파일 목록까지 가상의 파일명으로 제안해 줘." />
+                        </div>
+                      )}
+
+                      {activeTab === 'class' && (
+                        <div className="animate-fade-in">
+                          <div className="flex items-center gap-2 mb-4 text-purple-700">
+                            <CheckCircle2 size={20} />
+                            <strong className="text-lg">성취기준 기반 루브릭 생성기</strong>
+                          </div>
+                          <p className="text-slate-600 mb-4 text-sm">학기 말 수행평가 계획서 작성의 고통에서 해방되세요. 상/중/하 평가 기준을 명확한 언어로 서술합니다.</p>
+                          <h5 className="text-xs font-bold text-slate-400 uppercase mb-2">System Instructions (복사해서 설정에 넣으세요)</h5>
+                          <CopyBox text="너는 교육과정 재구성 전문가야. 내가 학년과 과목, 단원을 입력하면 2022 개정 교육과정 성취기준을 분석해서 수행평가 채점 기준표(루브릭)를 만들어줘. 평가는 상/중/하 3단계로 나누고, 각 단계별로 학생의 행동 특성을 구체적인 관찰 가능 언어로 서술해 줘." />
+                        </div>
+                      )}
+
+                      {activeTab === 'counsel' && (
+                        <div className="animate-fade-in">
+                          <div className="flex items-center gap-2 mb-4 text-purple-700">
+                            <CheckCircle2 size={20} />
+                            <strong className="text-lg">학부모 상담 방어 기제 연습</strong>
+                          </div>
+                          <p className="text-slate-600 mb-4 text-sm">까다로운 상담 전, AI를 상대로 멘탈 리허설을 할 수 있습니다.</p>
+                          <h5 className="text-xs font-bold text-slate-400 uppercase mb-2">System Instructions (복사해서 설정에 넣으세요)</h5>
+                          <CopyBox text="지금부터 너는 우리 반에서 가장 말썽을 피우는 학생의 학부모야. 우리 아이는 절대 잘못이 없다고 믿고 있으며, 학교의 지도 방식에 불만이 많아. 다소 공격적이고 방어적인 태도로 나와 대화해 줘. 내가 교사로서 설득하는 연습을 할 수 있도록 해줘." />
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                </div>
+              </section>
+
+              <section id="epilogue" className="px-6 lg:px-16 py-24 bg-white border-t border-gray-100">
+                <div className="bg-gradient-to-br from-slate-900 to-blue-900 rounded-3xl p-10 lg:p-16 text-center relative overflow-hidden shadow-2xl">
+                  <div className="absolute top-0 left-0 w-full h-full bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-10"></div>
+                  
+                  <div className="relative z-10 max-w-3xl mx-auto">
+                    <Star className="w-12 h-12 text-yellow-400 mx-auto mb-6 animate-pulse" fill="currentColor" />
+                    <h2 className="text-3xl lg:text-4xl font-bold text-white mb-8 leading-tight">
+                      "AI는 선생님의 시간을<br/>돌려드리기 위해 존재합니다"
+                    </h2>
+                    <div className="space-y-6 text-lg text-blue-100 font-light leading-relaxed">
+                      <p>
+                        우리가 AI를 배우는 진짜 이유는 더 많은 일을 하기 위해서가 아닙니다.<br/>
+                        '기계가 해도 되는 일'을 과감히 넘기고,<br/> 
+                        오직 <strong>'사람만이 할 수 있는 일'</strong>에 쏟기 위함입니다.
+                      </p>
+                      <p>
+                        학생의 눈빛을 마주치고, 성장을 기다려주는 일.<br/>
+                        그것이 AI 시대에도 변하지 않을 교육의 본질입니다.
+                      </p>
+                    </div>
+                    
+                    <div className="mt-12 pt-12 border-t border-white/10">
+                      <p className="text-sm font-medium tracking-widest uppercase text-blue-300">
+                        SeungHyeon(Google Certified Trainer & Coach)
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </section>
+
+              <footer className="py-12 text-center text-slate-400 text-sm bg-white">
+                <p>This page is made by SeungHyeon(Google Certified Trainer & Coach)</p>
+              </footer>
+
+            </main>
+          </div>
+        </div>
+      );
+    };
+
+    const root = createRoot(document.getElementById('root'));
+    root.render(<TrainingManualFinal />);
+  </script>
+</body>
+</html>
